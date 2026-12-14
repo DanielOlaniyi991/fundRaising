@@ -1,0 +1,76 @@
+{
+  "data": [
+    {
+      "id": "",
+      "slug": "retirement-trust",
+      "title": "Coronation Retirement Trust - Your First Class Retirement Planning Solution",
+      "description": "Coronation Retirement Trust is your first class retirement planning solution. It is a trust that helps you save for your retirement and ensure that you have a comfortable retirement life.",
+      "image": "/assets/retirement-trust.png",
+      "image_alt": "Coronation Retirement Trust"
+    },
+    {
+      "id": "",
+      "slug": "endowment-trust",
+      "title": "Coronation Endowment Trust",
+      "description": "The Coronation Trustees Endowment Trust is a long-term trust structure designed to preserve capital while generating sustainable income for a cause, institution, or mission you believe in.",
+      "image": "/assets/endowment-trust.png",
+      "image_alt": "Coronation Endowment Trust"
+    },
+    {
+      "id": "",
+      "slug": "wills",
+      "title": "Wills",
+      "description": "A Will is the foundation of any good estate plan. It is a legal document that ensures your assets are distributed according to your wishes after your passing.",
+      "image": "/assets/wills.webp",
+      "image_alt": "People Writing a Will with Estate Planning"
+    },
+    {
+      "id": "",
+      "slug": "trust-creation-administration",
+      "title": "Trust Creation and Administration",
+      "description": "A trust lets you assign a trustee to manage your assets for the benefit of specific individuals; this could be for ongoing family needs, education funding, or maintaining privacy.",
+      "image": "/assets/tca.webp",
+      "image_alt": "Family that has created a trust"
+    },
+    {
+      "id": "",
+      "slug": "power-of-attorney",
+      "title": "Power of Attorney",
+      "description": "A Power of Attorney (PoA) is an important document that grants someone you trust the authority to make decisions on your behalf.",
+      "image": "/assets/poa.webp",
+      "image_alt": "Power of Attorney document"
+    },
+    {
+      "id": "",
+      "slug": "succession-planning",
+      "title": "Succession Planning",
+      "description": "Every business owner wants to prepare for the future. Succession planning helps you establish a clear plan for transferring leadership or ownership when the time comes, reducing potential conflicts and keeping your business running smoothly.",
+      "image": "/assets/sp.webp",
+      "image_alt": "Handing Over Your Business Successfully"
+    },
+    {
+      "id": "",
+      "slug": "investment-planning",
+      "title": "Investment Planning",
+      "description": "Building wealth is only half the story. The real challenge lies in making it last for generations. Family Investment Planning helps you create a strategy that grows your assets and keeps them protected and available for future generations.",
+      "image": "/assets/ip.webp",
+      "image_alt": "Grow and Protect Your Assets"
+    },
+    {
+      "id": "",
+      "slug": "lifestyle-asset-management",
+      "title": "Lifestyle Asset Management",
+      "description": "When it comes to managing valuable assets like fine art, jewellery, private jets, yachts, or exclusive real estate, proper care is key to maintaining and growing their value. Lifestyle Asset Management goes beyond ownership.",
+      "image": "/assets/lam.webp",
+      "image_alt": "Lifestyle Asset Management"
+    },
+    {
+      "id": "",
+      "slug": "islamic-estate-planning",
+      "title": "Halal Estate Planning",
+      "description": "Halal Estate Planning helps you manage and distribute your wealth in a way that aligns with Islamic values. Your estate is managed intentionally, in strict adherence to the principles of the Qur'an and Sunnah, so you can be assured that your legacy upholds your faith and reflects your intentions.",
+      "image": "/assets/hero_halal.png",
+      "image_alt": "Halal Estate Planning"
+    }
+  ]
+}
