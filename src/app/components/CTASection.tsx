@@ -39,7 +39,7 @@ const CTASection = () => {
                 variant="display-2-bold"
                 className="text-4xl md:text-5xl text-white mb-2 !text-gray-900"
               >
-                $50
+                ₦50
               </Typography>
               <Typography variant="p2-regular" className="text-gray-900">
                 Feeds a family for a week
@@ -51,7 +51,7 @@ const CTASection = () => {
                 variant="display-2-bold"
                 className="text-4xl md:text-5xl mb-2 text-gray-900"
               >
-                $100
+                ₦100
               </Typography>
               <Typography variant="p2-regular" className="text-gray-900">
                 Provides school supplies for 10 children
@@ -63,7 +63,7 @@ const CTASection = () => {
                 variant="display-2-bold"
                 className="text-4xl md:text-5xl text-gray-900 mb-2"
               >
-                $500
+                ₦500
               </Typography>
               <Typography variant="p2-regular" className="text-gray-900">
                 Builds a clean water well

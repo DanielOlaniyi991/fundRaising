@@ -2,16 +2,16 @@
 # yarn lockfile v1
 
 
-"@Coronation-ArchTouch/cor-ui-icons@^0.0.3":
-  version "0.0.3"
-  resolved "https://npm.pkg.github.com/download/@Coronation-ArchTouch/cor-ui-icons/0.0.3/58affba534bc5e4ed2c64b489ec4bf0111f0b104#58affba534bc5e4ed2c64b489ec4bf0111f0b104"
-  integrity sha512-7ZqeDj7AO8HuXvPjSSTicuqWUHj871mQUl7e4S8MRQK3XtM25NAlNVe2N98Q9nfj/VBfIBPSbI4kCPAgOE2fVg==
+"@Coronation-ArchTouch/cor-ui-icons@^0.0.4":
+  version "0.0.4"
+  resolved "https://npm.pkg.github.com/download/@Coronation-ArchTouch/cor-ui-icons/0.0.4/75b01095d935ff1a52df8c6ff35852c0758c6dcc#75b01095d935ff1a52df8c6ff35852c0758c6dcc"
+  integrity sha512-pXBI8srD/1pVPW5S/XEYZAt+ZQ7b771mAaV2bDngcZZupIhObBhH9+iahgMMI6hAGdOuF+vEDBGukijHRu9x/Q==
 
-"@Coronation-ArchTouch/cor-ui@file:Coronation-ArchTouch-cor-ui-0.1.19.tgz":
-  version "0.1.18"
-  resolved "file:Coronation-ArchTouch-cor-ui-0.1.19.tgz#475f1dbc5bdec337507f2cb53203349ff42e0b3e"
+"@Coronation-ArchTouch/cor-ui@^0.1.19":
+  version "0.1.21"
+  resolved "https://npm.pkg.github.com/download/@Coronation-ArchTouch/cor-ui/0.1.21/4c252df15e4e40a3840bb316f41fa268ddb38842#4c252df15e4e40a3840bb316f41fa268ddb38842"
+  integrity sha512-M6qiRSv32SNhRFLW6PVTF9jfHrRvSxDRUL8wyRKP6dWpizHQvXTZYh4mgrNwQYJU88lgZU6RfaoZjfglK3LfLg==
   dependencies:
-    "@Coronation-ArchTouch/cor-ui-icons" "^0.0.3"
     dompurify "^3.3.1"
     tailwind-merge "^3.4.0"
 
