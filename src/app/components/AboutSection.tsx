@@ -8,7 +8,7 @@ const AboutSection = () => {
         <Icon
           icon="users-three"
           variant="fill"
-          color={Colors.primary.error[300]}
+          color={Colors.primary.error.base}
         />
       ),
       stat: "50,000+",
@@ -19,7 +19,7 @@ const AboutSection = () => {
         <Icon
           icon="currency-dollar"
           variant="fill"
-          color={Colors.primary.error[300]}
+          color={Colors.primary.error.base}
         />
       ),
       stat: "$2M+",
@@ -27,7 +27,7 @@ const AboutSection = () => {
     },
     {
       icon: (
-        <Icon icon="globe" variant="fill" color={Colors.primary.error[300]} />
+        <Icon icon="globe" variant="fill" color={Colors.primary.error.base} />
       ),
       stat: "25+",
       label: "Countries Reached",
@@ -37,7 +37,7 @@ const AboutSection = () => {
         <Icon
           icon="check-circle"
           variant="fill"
-          color={Colors.primary.error[300]}
+          color={Colors.primary.error.base}
         />
       ),
       stat: "100+",
