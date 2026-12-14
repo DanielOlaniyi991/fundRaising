@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, FormEvent, ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import {
   Button,
@@ -9,6 +9,13 @@ import {
   TextField,
 } from "@Coronation-ArchTouch/cor-ui";
 import { Icon } from "@Coronation-ArchTouch/cor-ui-icons";
+import {
+  MIN_DONATION,
+  formatNaira,
+  validateAmount,
+  validateEmail,
+  validateFullName,
+} from "@/src/lib/donations/validation";
 
 interface FormData {
   fullName: string;
@@ -17,19 +24,42 @@ interface FormData {
   customAmount: string;
 }
 
-interface Errors {
-  fullName?: string;
-  email?: string;
-  amount?: string;
-  customAmount?: string;
-}
+type Field = keyof FormData;
+type Errors = Partial<Record<Field, string>>;
+type Touched = Partial<Record<Field, boolean>>;
 
-interface Touched {
-  fullName?: boolean;
-  email?: boolean;
-  amount?: boolean;
-  customAmount?: boolean;
-}
+const PREDEFINED_AMOUNTS = [5000, 10000, 15000, 20000, 50000];
+
+/**
+ * Custom, human-friendly validation messages for each field. The rules live in
+ * src/lib/donations/validation.ts so the server enforces exactly the same ones.
+ */
+const validateField = (field: Field, data: FormData): string => {
+  switch (field) {
+    case "fullName":
+      return validateFullName(data.fullName);
+    case "email":
+      return validateEmail(data.email);
+    case "amount":
+      return data.amount ? "" : "Please choose a donation amount.";
+    case "customAmount":
+      return data.amount === "custom" ? validateAmount(data.customAmount) : "";
+    default:
+      return "";
+  }
+};
+
+/** Error hint styled to match the Coronation TextField hint, for non-input controls. */
+const ErrorHint = ({ children }: { children: ReactNode }) => (
+  <Typography
+    variant="p3-regular"
+    as="div"
+    role="alert"
+    className="mt-1 form-hint--error"
+  >
+    {children}
+  </Typography>
+);
 
 const DonationForm = () => {
   const router = useRouter();
@@ -43,43 +73,30 @@ const DonationForm = () => {
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Touched>({});
 
-  const predefinedAmounts = [5000, 10000, 15000, 20000, 50000];
+  const showError = (field: Field) => Boolean(touched[field] && errors[field]);
 
-  const validateField = (name: keyof FormData, value: string): string => {
-    switch (name) {
-      case "fullName":
-        return value.trim().length < 2
-          ? "Name must be at least 2 characters"
-          : "";
-      case "email":
-        return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-          ? "Invalid email address"
-          : "";
-      case "amount":
-        if (value === "custom") {
-          const customVal = parseFloat(formData.customAmount);
-          return !customVal || customVal < 5000
-            ? "Amount must be at least #5000"
-            : "";
-        }
-        return !value ? "Please select an amount" : "";
-      default:
-        return "";
+  /** Coronation TextField `hint` that pops up under the field when it has an error. */
+  const hintFor = (field: Field) =>
+    showError(field)
+      ? { text: errors[field] as string, color: "form-hint--error" }
+      : undefined;
+
+  const fieldWrapperClass = (field: Field) =>
+    showError(field) ? "form-field form-field--error" : "form-field";
+
+  const handleChange = (field: Field, value: string) => {
+    const next = { ...formData, [field]: value };
+    setFormData(next);
+
+    // Re-validate live once the user has interacted with the field.
+    if (touched[field]) {
+      setErrors((prev) => ({ ...prev, [field]: validateField(field, next) }));
     }
   };
 
-  const handleChange = (field: keyof FormData, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-
-    if (
-      touched[field] ||
-      (field === "customAmount" && formData.amount === "custom")
-    ) {
-      setErrors((prev) => ({
-        ...prev,
-        [field]: validateField(field, value),
-      }));
-    }
+  const handleBlur = (field: Field) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    setErrors((prev) => ({ ...prev, [field]: validateField(field, formData) }));
   };
 
   const handleAmountSelect = (amount: number) => {
@@ -88,38 +105,25 @@ const DonationForm = () => {
       amount: amount.toString(),
       customAmount: "",
     }));
-    setErrors((prev) => ({ ...prev, amount: "" }));
-    setTouched((prev) => ({ ...prev, amount: true }));
+    setErrors((prev) => ({ ...prev, amount: "", customAmount: "" }));
+    setTouched((prev) => ({ ...prev, amount: true, customAmount: false }));
   };
 
   const handleCustomAmountClick = () => {
     setFormData((prev) => ({ ...prev, amount: "custom" }));
+    setErrors((prev) => ({ ...prev, amount: "" }));
     setTouched((prev) => ({ ...prev, amount: true }));
-  };
-
-  const handleBlur = (field: keyof FormData) => {
-    setTouched((prev) => ({ ...prev, [field]: true }));
-    setErrors((prev) => ({
-      ...prev,
-      [field]: validateField(field, formData[field]),
-    }));
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Validate all fields
+    const fields: Field[] = ["fullName", "email", "amount", "customAmount"];
     const newErrors: Errors = {};
-
-    (["fullName", "email", "amount"] as const).forEach((key) => {
-      const error = validateField(key, formData[key]);
-      if (error) newErrors[key] = error;
+    fields.forEach((field) => {
+      const error = validateField(field, formData);
+      if (error) newErrors[field] = error;
     });
-
-    if (formData.amount === "custom") {
-      const error = validateField("customAmount", formData.customAmount);
-      if (error) newErrors.customAmount = error;
-    }
 
     setErrors(newErrors);
     setTouched({
@@ -129,61 +133,64 @@ const DonationForm = () => {
       customAmount: true,
     });
 
-    if (Object.keys(newErrors).length === 0) {
-      const donationAmount =
-        formData.amount === "custom"
-          ? parseFloat(formData.customAmount)
-          : parseFloat(formData.amount);
+    if (Object.keys(newErrors).length > 0) return;
 
-      sessionStorage.setItem(
-        "donationData",
-        JSON.stringify({
-          fullName: formData.fullName,
-          email: formData.email,
-          amount: donationAmount,
-        }),
-      );
+    const donationAmount = Number(
+      formData.amount === "custom" ? formData.customAmount : formData.amount,
+    );
 
-      router.push("/payment");
-    }
+    sessionStorage.setItem(
+      "donationData",
+      JSON.stringify({
+        fullName: formData.fullName.trim(),
+        email: formData.email.trim(),
+        amount: donationAmount,
+      }),
+    );
+
+    router.push("/payment");
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    // noValidate: use our custom hints instead of the browser's native tooltips.
+    <form onSubmit={handleSubmit} noValidate className="space-y-6">
       {/* Full Name */}
-      <div>
+      <div
+        className={fieldWrapperClass("fullName")}
+        onBlur={() => handleBlur("fullName")}
+      >
         <TextField
           label="Full Name"
           required
+          name="fullName"
           theme="corporate"
+          block
           onChange={(e) => handleChange("fullName", e.target.value)}
           value={formData.fullName}
-          error={!!(touched.fullName && errors.fullName)}
+          error={showError("fullName")}
+          hint={hintFor("fullName")}
           placeholder="John Doe"
         />
-        {touched.fullName && errors.fullName && (
-          <Typography as="p" className="mt-1 text-sm text-red-600">
-            {errors.fullName}
-          </Typography>
-        )}
       </div>
 
       {/* Email */}
-      <div>
+      <div
+        className={fieldWrapperClass("email")}
+        onBlur={() => handleBlur("email")}
+      >
         <TextField
           label="Email Address"
           required
+          name="email"
+          type="email"
           theme="corporate"
+          block
           onChange={(e) => handleChange("email", e.target.value)}
           value={formData.email}
-          error={!!(touched.email && errors.email)}
+          error={showError("email")}
+          hint={hintFor("email")}
           placeholder="john@example.com"
         />
-        {touched.email && errors.email && (
-          <Typography as="p" className="mt-1 text-sm text-red-600">
-            {errors.email}
-          </Typography>
-        )}
       </div>
 
       {/* Donation Amount */}
@@ -198,9 +205,10 @@ const DonationForm = () => {
 
         {/* Predefined Amounts */}
         <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 mb-3">
-          {predefinedAmounts.map((amount) => (
+          {PREDEFINED_AMOUNTS.map((amount) => (
             <Button
               key={amount}
+              type="button"
               color="brand"
               theme="corporate"
               variant={
@@ -210,7 +218,7 @@ const DonationForm = () => {
               onClick={() => handleAmountSelect(amount)}
               className="min-w-[80px] sm:min-w-[96px] text-center font-medium"
             >
-              #{amount.toLocaleString()}
+              {formatNaira(amount)}
             </Button>
           ))}
         </div>
@@ -218,23 +226,29 @@ const DonationForm = () => {
         {/* Custom Amount */}
         <div className="flex gap-3 items-start">
           <Button
+            type="button"
             color="brand"
             theme="corporate"
             variant={formData.amount === "custom" ? "bold" : "stroke"}
             size="medium"
             onClick={handleCustomAmountClick}
-            className=""
           >
             Custom
           </Button>
           {formData.amount === "custom" && (
-            <div className="flex-1">
+            <div
+              className={`flex-1 ${fieldWrapperClass("customAmount")}`}
+              onBlur={() => handleBlur("customAmount")}
+            >
               <TextField
-                type="number"
-                placeholder="Enter amount"
+                name="customAmount"
+                placeholder={`Enter amount (min. ${formatNaira(MIN_DONATION)})`}
                 theme="corporate"
+                block
+                onlyAllowNumbers
                 onChange={(e) => handleChange("customAmount", e.target.value)}
-                error={!!(touched.customAmount && errors.customAmount)}
+                error={showError("customAmount")}
+                hint={hintFor("customAmount")}
                 value={formData.customAmount}
                 prefixIcon={
                   <Icon
@@ -244,20 +258,11 @@ const DonationForm = () => {
                   />
                 }
               />
-              {touched.customAmount && errors.customAmount && (
-                <Typography as="p" className="mt-1 text-sm text-red-600">
-                  {errors.customAmount}
-                </Typography>
-              )}
             </div>
           )}
         </div>
 
-        {errors.amount && touched.amount && (
-          <Typography as="p" className="mt-2 text-sm text-red-600">
-            {errors.amount}
-          </Typography>
-        )}
+        {showError("amount") && <ErrorHint>{errors.amount}</ErrorHint>}
       </div>
 
       {/* Submit Button */}
@@ -282,6 +287,7 @@ const DonationForm = () => {
 };
 
 export default DonationForm;
+
 
 // // "use client";
 

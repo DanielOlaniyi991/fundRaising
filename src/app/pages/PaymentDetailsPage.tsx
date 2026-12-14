@@ -348,7 +348,7 @@ const PaymentDetailsPage = () => {
                   <Icon
                     icon="credit-card"
                     variant="outline"
-                    color={Colors.primary.error[300]}
+                    color={Colors.primary.error.base}
                   />
                 </div>
                 <Typography
@@ -382,7 +382,7 @@ const PaymentDetailsPage = () => {
                   <Icon
                     icon="shield-check"
                     variant="outline"
-                    color={Colors.primary.error[300]}
+                    color={Colors.primary.error.base}
                   />
                   <div className="text-sm">
                     <p className="font-semibold text-gray-900 mb-1">
@@ -491,7 +491,7 @@ const PaymentDetailsPage = () => {
               Need help? Contact us at{" "}
               <a
                 href="mailto:support@coronation.ng"
-                className="text-red-600 hover:text-red-500 font-medium"
+                className="text-red-500 hover:text-red-600 font-medium"
               >
                 support@coronation.ng
               </a>

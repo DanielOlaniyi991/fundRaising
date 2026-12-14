@@ -1,5 +1,45 @@
 @import "tailwindcss";
 
+/*
+ * Brand red: #FF0226 is the base (matches Colors.primary.error.base in cor-ui).
+ * Tailwind's red-* scale is remapped onto the Coronation error palette so every
+ * `text-red-*`, `bg-red-*`, `border-red-*` class uses the brand red.
+ */
+@theme {
+  --color-brand-red: #ff0226;
+
+  --color-red-50: #ffe6e9;
+  --color-red-100: #ffd9de;
+  --color-red-200: #ffb1bc;
+  --color-red-300: #ff6b80;
+  --color-red-400: #ff3a55;
+  --color-red-500: #ff0226;
+  --color-red-600: #e60222;
+  --color-red-700: #cc021e;
+  --color-red-800: #990117;
+  --color-red-900: #730111;
+  --color-red-950: #59010d;
+}
+
+/*
+ * cor-ui's stylesheet ships Tailwind's default red palette in its own theme
+ * layer and is imported after this file, so it would win. Unlayered
+ * declarations always beat layered ones, so restate the scale here.
+ */
+:root {
+  --color-red-50: #ffe6e9;
+  --color-red-100: #ffd9de;
+  --color-red-200: #ffb1bc;
+  --color-red-300: #ff6b80;
+  --color-red-400: #ff3a55;
+  --color-red-500: #ff0226;
+  --color-red-600: #e60222;
+  --color-red-700: #cc021e;
+  --color-red-800: #990117;
+  --color-red-900: #730111;
+  --color-red-950: #59010d;
+}
+
 p,
 span,
 h1,
@@ -10,4 +50,38 @@ h5,
 h6,
 a {
   background: transparent !important;
+}
+
+/*
+ * Form error hints.
+ * The cor-ui TextField (corporate theme) hard-codes its error border and hint
+ * to #BF021D, so these overrides bring it in line with the brand red and make
+ * the hint "pop" in beneath the field.
+ */
+.form-field--error .border-\[\#BF021D\] {
+  border-color: var(--color-brand-red);
+}
+
+.form-field--error .text-\[\#BF021D\],
+.form-hint--error {
+  color: var(--color-brand-red);
+  animation: form-hint-pop 180ms ease-out;
+}
+
+@keyframes form-hint-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-field--error .text-\[\#BF021D\],
+  .form-hint--error {
+    animation: none;
+  }
 }
